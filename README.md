@@ -1,16 +1,36 @@
-# React + Vite
+Project Title: webTestNov
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Yeh ek chhota, clean aur fast React + Vite + Tailwind CSS project hai. Iska use tum quick prototypes banane, UI components test karne ya phir basic React + Tailwind setup samajhne ke liye kar sakte ho. README ko simple aur Hinglish tone mein rakha gaya hai taaki har cheez easily samajh aaye.
 
-Currently, two official plugins are available:
+Description
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Is project mein ek basic storefront demo bana hua hai jo FakeStore API se products fetch karke screen par show karta hai.
+Vite fast dev server deta hai, React UI handle karta hai, aur Tailwind CSS styling ko simple aur utility-based banata hai.
 
-## React Compiler
+Agar tum modern frontend ka ek lightweight starter template chahte ho, toh yeh project perfect hai.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Code Ka Simple Workflow (Hinglish Explanation)
 
-## Expanding the ESLint configuration
+App start hota hai → src/main.jsx se.
+Yahan createRoot use hota hai jo <App /> ko DOM par mount karta hai.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Main component → src/App.jsx
+Ismei important states hoti hain:
+products, loading, error, query.
+
+Data Fetching → Component mount hote hi
+useEffect FakeStore API ko call karta hai:
+https://fakestoreapi.com/products
+Data aate hi products ko update kiya jata hai aur loading false ho jata hai.
+
+Search Functionality →
+Navbar se search input aata hai (onSearch prop),
+Fir useMemo se products ko real-time filter kiya jata hai.
+
+Rendering →
+Filtered products ko map karke ProductCard banaya jata hai.
+Har card image, title, price aur button show karta hai.
+
+Error & Loading →
+Agar API fail ho jaye toh error message dikh jata hai.
+Loading ke time pe simple loading text show hota hai.
